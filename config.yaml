@@ -32,8 +32,10 @@ options:
   admin_password: print
   cups_log_level: warn
   default_paper_size: A4
+  cups_url: ""
 schema:
   admin_user: str
   admin_password: password
   cups_log_level: list(warn|info|debug)
   default_paper_size: list(A4|Letter)
+  cups_url: str?
