@@ -34,6 +34,7 @@ Tested with Home Assistant OS **17.1** and Home Assistant Core **2026.2**.
 | `admin_password` | `print` | CUPS admin password |
 | `cups_log_level` | `warn` | Log verbosity: `warn`, `info`, or `debug` |
 | `default_paper_size` | `A4` | Default paper size: `A4` or `Letter` |
+| `cups_url` | *(auto)* | Optional custom URL for the **Open CUPS** link on the sidebar landing page (defaults to `http://<ha-host>:631`) |
 
 It is recommended to change the default admin password before exposing the addon.
 

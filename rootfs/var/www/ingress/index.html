@@ -356,13 +356,18 @@
       var settingsLink = document.getElementById('settings-link');
       var versionText = document.getElementById('version-text');
 
-      if (cupsLink) cupsLink.href = cupsUrl;
-      if (cupsDirectLink) cupsDirectLink.href = cupsUrl;
-      if (urlDisplay) urlDisplay.textContent = cupsUrl;
+      function setCupsUrl(url) {
+        if (cupsLink) cupsLink.href = url;
+        if (cupsDirectLink) cupsDirectLink.href = url;
+        if (urlDisplay) urlDisplay.textContent = url;
+      }
 
-      fetch('version.json').then(function (r) { return r.json(); }).then(function (d) {
+      setCupsUrl(cupsUrl);
+
+      fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
         if (versionText && d.version) versionText.textContent = 'v' + d.version;
         if (settingsLink && d.slug) settingsLink.href = window.location.origin + '/config/app/' + d.slug + '/config';
+        if (d.cups_url && /^https?:\/\//i.test(d.cups_url)) setCupsUrl(d.cups_url);
       }).catch(function () { });
     })();
   </script>

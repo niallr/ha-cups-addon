@@ -105,4 +105,12 @@ bashio::log.info "CUPS configuration completed."
 self_info=$(bashio::api.supervisor GET /addons/self/info true || true)
 addon_version=$(bashio::jq "$self_info" '.data.version // "unknown"' || true)
 addon_slug=$(bashio::jq "$self_info" '.data.slug // "cups"' || true)
-echo "{\"version\":\"${addon_version}\",\"slug\":\"${addon_slug}\"}" > /var/www/ingress/version.json
+cups_url=""
+if bashio::config.has_value 'cups_url'; then
+    cups_url=$(bashio::config 'cups_url')
+fi
+jq -n \
+    --arg version "$addon_version" \
+    --arg slug "$addon_slug" \
+    --arg cups_url "$cups_url" \
+    '{version: $version, slug: $slug, cups_url: $cups_url}' > /var/www/ingress/version.json
